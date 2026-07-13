@@ -25,13 +25,9 @@ class _ServerIpScreenState extends State<ServerIpScreen> {
 
   bool isIPEmpty = true;
   bool isMore = false;
-
   int selectedTab = 0;
-
   bool qrValidated = false;
-
   String? scannedQrData;
-
   ConnectionType connectionType = ConnectionType.port;
 
   @override
@@ -39,21 +35,13 @@ class _ServerIpScreenState extends State<ServerIpScreen> {
     super.initState();
 
     final pos = AppConstants.pos;
-
     isIPEmpty = pos.ip.trim().isEmpty;
-
     connectionType = pos.connectionType;
-
     nameController = TextEditingController(text: pos.name);
-
     ipController = TextEditingController(text: pos.ip);
-
     httpPortController = TextEditingController(text: pos.httpPort.toString());
-
     wsPortController = TextEditingController(text: pos.wsPort.toString());
-
     basePathController = TextEditingController(text: pos.basePath);
-
     ipController.addListener(_onIpChanged);
   }
 
@@ -70,15 +58,10 @@ class _ServerIpScreenState extends State<ServerIpScreen> {
   void continueToLogin() {
     final pos = PosConfig(
       name: nameController.text.trim(),
-
       ip: ipController.text.trim(),
-
       connectionType: connectionType,
-
       httpPort: int.tryParse(httpPortController.text) ?? 80,
-
       wsPort: int.tryParse(wsPortController.text) ?? 8080,
-
       basePath: basePathController.text.trim(),
     );
 
@@ -144,6 +127,7 @@ class _ServerIpScreenState extends State<ServerIpScreen> {
   @override
   Widget build(BuildContext context) {
     return ZiScaffoldB(
+      safeArea: true,
       body: Center(
         child: SizedBox(
           width: 420,
@@ -151,10 +135,27 @@ class _ServerIpScreenState extends State<ServerIpScreen> {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              ziGap(40),
+              if (selectedTab == 0)
+                const Icon(
+                  Icons.document_scanner_outlined,
+                  size: 40,
+                  color: ZiColors.greyLight,
+                ),
               if (selectedTab == 1) const Icon(Icons.dns, size: 40),
+              if (selectedTab == 2)
+                const Icon(
+                  Icons.add_link_rounded,
+                  size: 40,
+                  color: ZiColors.greyLight,
+                ),
               const SizedBox(height: 10),
               Text(
-                selectedTab == 1 ? "Server Configuration" : "App Configuration",
+                selectedTab == 0
+                    ? "App Configuration"
+                    : selectedTab == 1
+                    ? "Server Configuration"
+                    : "System Duplicate",
                 style: TextStyle(
                   fontSize: 26,
                   fontWeight: FontWeight.bold,
@@ -171,14 +172,14 @@ class _ServerIpScreenState extends State<ServerIpScreen> {
                     label: Text("Audit"),
                     icon: Icon(Icons.qr_code_scanner),
                   ),
-                  ButtonSegment(
-                    value: 1,
-                    label: Text("Manual"),
-                    icon: Icon(Icons.settings),
-                  ),
+                  // ButtonSegment(
+                  //   value: 1,
+                  //   label: Text("Manual"),
+                  //   icon: Icon(Icons.settings),
+                  // ),
                   ButtonSegment(
                     value: 2,
-                    label: Text("POS"),
+                    label: Text("Device"),
                     icon: Icon(Icons.settings_remote_rounded),
                   ),
                 ],
@@ -194,7 +195,7 @@ class _ServerIpScreenState extends State<ServerIpScreen> {
 
               if (selectedTab == 0) Expanded(child: PairingScreen()),
 
-              if (selectedTab == 1) buildManualTab(),
+              // if (selectedTab == 1) buildManualTab(),
               if (selectedTab == 2) Expanded(child: ConnectSystemDevice()),
 
               const SizedBox(height: 10),

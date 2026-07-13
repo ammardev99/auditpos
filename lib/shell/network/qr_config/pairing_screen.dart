@@ -148,7 +148,7 @@ class _PairingScreenState extends State<PairingScreen> {
             const SizedBox(height: 12),
 
             const Text(
-              "POS Pairing",
+              "App Pairing",
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const Text(
@@ -213,14 +213,14 @@ class _PairingScreenState extends State<PairingScreen> {
 
                     const SizedBox(height: 10),
 
-                    _row("Mart", _config!.martName),
-                    Text(
-                      " ${_config!.serverIp}"
-                      ", ${_config!.httpPort}"
-                      ", ${_config!.dbName}"
-                      ", ${_config!.wsPort}"
-                      ", ${_config!.basePath}",
-                      textAlign: TextAlign.left,
+                    Tooltip(
+                      message:
+                          " ${_config!.serverIp}"
+                          ", ${_config!.httpPort}"
+                          ", ${_config!.dbName}"
+                          ", ${_config!.wsPort}"
+                          ", ${_config!.basePath}",
+                      child: _row("Mart", _config!.martName),
                     ),
 
                     const SizedBox(height: 16),

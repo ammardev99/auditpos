@@ -1,3 +1,4 @@
+import 'package:auditpos/doc/vconfig.dart';
 import 'package:auditpos/shell/auth_/login_screen.dart';
 import 'package:auditpos/shell/network/app_constants.dart';
 import 'package:auditpos/shell/network/qr_config/pairing_screen.dart';
@@ -6,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:zi_core/zi_core_io.dart';
 
 import '../../bar_code_scanner/bar_code_io.dart';
+import '../connect_system/connect_device.dart';
 
 class ServerIpScreen extends StatefulWidget {
   const ServerIpScreen({super.key});
@@ -166,13 +168,18 @@ class _ServerIpScreenState extends State<ServerIpScreen> {
                 segments: const [
                   ButtonSegment(
                     value: 0,
-                    label: Text("Scan QR"),
+                    label: Text("Audit"),
                     icon: Icon(Icons.qr_code_scanner),
                   ),
                   ButtonSegment(
                     value: 1,
                     label: Text("Manual"),
                     icon: Icon(Icons.settings),
+                  ),
+                  ButtonSegment(
+                    value: 2,
+                    label: Text("POS"),
+                    icon: Icon(Icons.settings_remote_rounded),
                   ),
                 ],
                 selected: {selectedTab},
@@ -188,6 +195,7 @@ class _ServerIpScreenState extends State<ServerIpScreen> {
               if (selectedTab == 0) Expanded(child: PairingScreen()),
 
               if (selectedTab == 1) buildManualTab(),
+              if (selectedTab == 2) Expanded(child: ConnectSystemDevice()),
 
               const SizedBox(height: 10),
 
@@ -206,6 +214,8 @@ class _ServerIpScreenState extends State<ServerIpScreen> {
                     ),
                   ],
                 ),
+              ziGap(20),
+              Text(" ${VConfig.fullVersion}", style: ZiTypoStyles.tag),
             ],
           ),
         ),

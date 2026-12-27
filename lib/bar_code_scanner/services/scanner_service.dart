@@ -1,3 +1,4 @@
+// scanner_service.dart
 import 'package:flutter/material.dart';
 
 import '../models/scan_type.dart';
